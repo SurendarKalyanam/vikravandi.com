@@ -25,6 +25,8 @@ const {title} = Astro.props;
 	}
 </style>
 
-<script type="module">
-	document.querySelector('.bar').remove();
+<script type="module" defer>
+	setTimeout(()=>{
+		document.querySelector('.bar').remove();
+	},1000)
 </script>
