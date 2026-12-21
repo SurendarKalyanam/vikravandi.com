@@ -8,6 +8,7 @@ import { basename, join } from 'node:path';
 
 // https://astro.build/config
 export default defineConfig({
+  output: "server",
   adapter: node({
     mode: 'standalone'
   }),
