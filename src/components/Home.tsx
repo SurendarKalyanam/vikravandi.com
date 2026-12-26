@@ -14,18 +14,27 @@ import {
   ShoppingBag,
   Utensils,
   Wrench,
+  X,
   Zap,
 } from "lucide-react";
+import { Dialog } from "@base-ui/react/dialog";
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@/components/ui/select";
 
 const categories = [
-  { name: "Restaurants", icon: Utensils, color: "bg-orange-50 text-orange-600" },
-  { name: "Hospitals", icon: HeartPulse, color: "bg-red-50 text-red-600" },
-  { name: "Hotels", icon: Building2, color: "bg-blue-50 text-blue-600" },
-  { name: "Home Services", icon: Wrench, color: "bg-violet-50 text-violet-600" },
-  { name: "Automobile", icon: Car, color: "bg-emerald-50 text-emerald-600" },
-  { name: "Shopping", icon: ShoppingBag, color: "bg-pink-50 text-pink-600" },
-  { name: "Real Estate", icon: HomeIcon, color: "bg-cyan-50 text-cyan-700" },
-  { name: "Electricians", icon: Zap, color: "bg-amber-50 text-amber-600" },
+  { name: "Restaurants", icon: Utensils, color: "bg-[#f8e9dc] text-[#bd6038]" },
+  { name: "Hospitals", icon: HeartPulse, color: "bg-[#e7eee5] text-[#42634a]" },
+  { name: "Hotels", icon: Building2, color: "bg-[#e8edf0] text-[#526b78]" },
+  { name: "Home Services", icon: Wrench, color: "bg-[#eee9df] text-[#806b47]" },
+  { name: "Automobile", icon: Car, color: "bg-[#e7eee5] text-[#42634a]" },
+  { name: "Shopping", icon: ShoppingBag, color: "bg-[#f8e9dc] text-[#bd6038]" },
+  { name: "Real Estate", icon: HomeIcon, color: "bg-[#e8edf0] text-[#526b78]" },
+  { name: "Electricians", icon: Zap, color: "bg-[#eee9df] text-[#806b47]" },
 ];
 
 const businesses = [
@@ -33,6 +42,7 @@ const businesses = [
     name: "Sri Velan Pharmacy",
     category: "Pharmacy",
     address: "Main Road, Vikravandi",
+    phone: "",
     hours: "Open until 10:30 PM",
     accent: "from-emerald-500 to-teal-700",
   },
@@ -40,6 +50,7 @@ const businesses = [
     name: "Modern Dental Care",
     category: "Dentist",
     address: "Salem-Chennai Highway",
+    phone: "",
     hours: "Open until 8:00 PM",
     accent: "from-sky-500 to-indigo-700",
   },
@@ -47,6 +58,7 @@ const businesses = [
     name: "Siva Electronics",
     category: "Computer & Mobile",
     address: "Bus Stand Road",
+    phone: "",
     hours: "Open until 9:00 PM",
     accent: "from-slate-600 to-slate-900",
   },
@@ -54,6 +66,7 @@ const businesses = [
     name: "Royal Family Restaurant",
     category: "Restaurant",
     address: "Gandhi Nagar",
+    phone: "",
     hours: "Open now",
     accent: "from-orange-500 to-red-700",
   },
@@ -74,79 +87,97 @@ export const Home = () => {
 
   return (
     <main>
-      <section className="hero-grid relative overflow-hidden bg-[#edf4ff]">
-        <div className="mx-auto max-w-[1180px] px-5 pb-16 pt-12 md:pb-20 md:pt-16">
-          <div className="relative z-10 max-w-[760px]">
-            <div className="mb-5 inline-flex items-center gap-2 rounded-full border border-blue-200 bg-white px-3 py-1.5 text-xs font-bold text-[#1d63c5] shadow-sm">
+      <section className="hero-grid relative overflow-hidden bg-[#203b2e] text-white">
+        <div className="relative mx-auto flex max-w-[1180px] items-center justify-between gap-12 px-5 py-14 md:py-20">
+          <div className="relative z-10 max-w-[700px]">
+            <div className="mb-5 inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/10 px-3 py-1.5 text-xs font-bold text-[#f4c18c]">
               <MapPin className="h-3.5 w-3.5" />
-              Discover Vikravandi
+              YOUR TOWN, A LITTLE CLOSER
             </div>
-            <h1 className="max-w-[700px] text-[38px] leading-[1.08] font-black tracking-tight text-slate-950 md:text-[58px]">
-              Find the best local businesses
+            <h1 className="max-w-[700px] text-[40px] leading-[1.06] font-black tracking-tight text-white md:text-[64px]">
+              Find good things, <span className="text-[#f4c18c]">close to home.</span>
             </h1>
-            <p className="mt-4 max-w-[620px] text-base leading-7 text-slate-600 md:text-lg">
-              Search trusted shops, services and professionals around you.
+            <p className="mt-5 max-w-[560px] text-base leading-7 text-white/70 md:text-lg">
+              Meet the shops, services and people that make Vikravandi feel like home.
             </p>
 
-            <div className="mt-8 flex max-w-[760px] flex-col gap-2 md:flex-row">
-              <label className="flex min-h-12 items-center gap-3 rounded-xl bg-white px-3 shadow-[0_8px_24px_rgba(30,64,175,.10)] md:w-[210px]">
-                <MapPin className="h-5 w-5 text-slate-400" />
+            <div className="mt-8 flex max-w-[760px] flex-col gap-2 rounded-2xl bg-white p-2 shadow-[0_18px_50px_rgba(8,24,16,.22)] md:flex-row">
+              <label className="flex min-h-12 items-center gap-3 rounded-xl px-3 md:w-[210px]">
+                <MapPin className="h-5 w-5 text-[#42634a]" />
                 <input
                   value="vikravandi"
                   disabled
-                  className="w-full cursor-not-allowed outline-none"
+                  className="w-full cursor-not-allowed bg-transparent font-medium text-[#26372d] outline-none"
                   aria-label="Location"
                 />
               </label>
-              <label className="flex min-h-12 items-center gap-2 rounded-xl bg-white px-3 shadow-[0_8px_24px_rgba(30,64,175,.10)] md:w-[180px]">
-                <span className="text-sm font-bold text-slate-400">Category</span>
-                <select
-                  value={selectedCategory}
-                  onChange={(event) => setSelectedCategory(event.target.value)}
-                  className="min-w-0 flex-1 cursor-pointer bg-transparent outline-none"
-                  aria-label="Category"
-                >
-                  <option value="All">All</option>
-                  {categories.map(({ name }) => (
-                    <option key={name} value={name}>
-                      {name}
-                    </option>
-                  ))}
-                </select>
-              </label>
+              <div className="flex min-h-12 items-center gap-2 rounded-xl border-y border-[#eceee8] px-3 md:w-[280px] md:border-y-0 md:border-l">
+                <label htmlFor="business-category" className="shrink-0 text-sm font-semibold text-[#898f87]">Category</label>
+                <Select value={selectedCategory} onValueChange={(value) => setSelectedCategory(value ?? "All")}>
+                  <SelectTrigger id="business-category" aria-label="Category">
+                    <SelectValue />
+                  </SelectTrigger>
+                  <SelectContent>
+                    <SelectItem value="All">All categories</SelectItem>
+                    {categories.map(({ name }) => (
+                      <SelectItem key={name} value={name}>{name}</SelectItem>
+                    ))}
+                  </SelectContent>
+                </Select>
+              </div>
               <button
                 onClick={() => document.getElementById("popular")?.scrollIntoView({ behavior: "smooth" })}
-                className="flex min-h-12 items-center justify-center gap-2 rounded-xl bg-[#ef4a23] px-7 font-bold text-white shadow-sm transition hover:bg-[#d9431f]"
+                className="flex min-h-12 items-center justify-center gap-2 rounded-xl bg-[#c96640] px-7 font-bold text-white transition hover:bg-[#b85735] md:ml-auto"
               >
                 <Search className="h-4 w-4" />
                 Search
               </button>
             </div>
 
-            <div className="mt-5 flex flex-wrap gap-x-5 gap-y-2 text-sm text-slate-500">
-              <span className="font-semibold text-slate-700">Popular:</span>
+            <div className="mt-5 flex flex-wrap gap-x-5 gap-y-2 text-sm text-white/65">
+              <span className="font-semibold text-white">Popular:</span>
               {["Restaurants", "Hospitals", "Hotels", "Electricians"].map((item) => (
                 <button
                   key={item}
                   onClick={() => setSelectedCategory(item)}
-                  className="underline-offset-4 hover:text-[#1d63c5] hover:underline"
+                  className="underline-offset-4 hover:text-[#f4c18c] hover:underline"
                 >
                   {item}
                 </button>
               ))}
             </div>
           </div>
+
+          <div className="relative hidden h-[310px] w-[310px] shrink-0 items-center justify-center lg:flex" aria-hidden="true">
+            <div className="absolute inset-0 rounded-full border border-white/10" />
+            <div className="absolute inset-7 rounded-full border border-dashed border-white/15" />
+            <div className="absolute inset-[58px] rounded-full bg-[#f4c18c]/10" />
+            <div className="relative w-[230px] rounded-3xl border border-white/15 bg-[#2b4939] p-5 shadow-2xl shadow-black/20">
+              <div className="flex items-center justify-between">
+                <span className="grid h-10 w-10 place-items-center rounded-xl bg-[#f4c18c] text-[#203b2e]"><MapPin className="h-5 w-5" /></span>
+                <span className="rounded-full bg-[#9dbb8c]/15 px-2.5 py-1 text-[10px] font-bold uppercase tracking-wider text-[#b8d2a8]">Right here</span>
+              </div>
+              <p className="mt-5 text-xs font-semibold uppercase tracking-[0.18em] text-white/50">A good place to start</p>
+              <p className="mt-1 text-xl font-bold text-white">Vikravandi</p>
+              <div className="mt-5 flex items-center gap-3 border-t border-white/10 pt-4">
+                <span className="text-2xl font-black text-[#f4c18c]">Local</span>
+                <span className="text-xs leading-5 text-white/60">find what you need<br />around the corner</span>
+              </div>
+            </div>
+            <span className="absolute right-2 top-10 h-3 w-3 rounded-full bg-[#f4c18c] shadow-[0_0_24px_8px_rgba(244,193,140,.18)]" />
+            <span className="absolute bottom-8 left-4 h-2 w-2 rounded-full bg-[#9dbb8c]" />
+          </div>
         </div>
       </section>
 
-      <section id="categories" className="border-b border-slate-100 bg-white">
+      <section id="categories" className="border-b border-[#e9e7df] bg-[#fbfaf6]">
         <div className="mx-auto max-w-[1180px] px-5 py-10">
           <div className="mb-6 flex items-end justify-between">
             <div>
-              <p className="text-xs font-bold uppercase tracking-[0.18em] text-[#1d63c5]">Explore</p>
-              <h2 className="mt-1 text-2xl font-black text-slate-950">Browse categories</h2>
+              <p className="text-xs font-bold uppercase tracking-[0.18em] text-[#bd6038]">Explore</p>
+              <h2 className="mt-1 text-2xl font-black text-[#26372d]">Browse categories</h2>
             </div>
-            <button className="hidden items-center gap-1 text-sm font-bold text-[#1d63c5] sm:flex">
+              <button className="hidden items-center gap-1 text-sm font-bold text-[#42634a] transition hover:text-[#bd6038] sm:flex">
               View all <ChevronRight className="h-4 w-4" />
             </button>
           </div>
@@ -157,31 +188,31 @@ export const Home = () => {
                 onClick={() => setSelectedCategory(name)}
                 className={`group flex min-h-[118px] flex-col items-center justify-center rounded-2xl border text-center transition ${
                   selectedCategory === name
-                    ? "border-[#1d63c5] bg-blue-50 shadow-[0_8px_24px_rgba(29,99,197,.10)]"
-                    : "border-slate-200 bg-white hover:-translate-y-1 hover:border-blue-200 hover:shadow-lg"
+                    ? "border-[#42634a] bg-[#edf2e8] shadow-[0_8px_24px_rgba(43,73,57,.10)]"
+                    : "border-[#e8e6de] bg-white hover:-translate-y-1 hover:border-[#a6b99f] hover:shadow-[0_12px_28px_rgba(38,55,45,.08)]"
                 }`}
               >
                 <span className={`grid h-12 w-12 place-items-center rounded-xl ${color}`}>
                   <Icon className="h-6 w-6" />
                 </span>
-                <span className="mt-3 text-sm font-bold text-slate-700">{name}</span>
+                <span className="mt-3 text-sm font-bold text-[#35463a]">{name}</span>
               </button>
             ))}
           </div>
         </div>
       </section>
 
-      <section id="popular" className="bg-[#f7f9fc]">
+      <section id="popular" className="bg-[#f1f0e9]">
         <div className="mx-auto max-w-[1180px] px-5 py-12 md:py-16">
           <div className="mb-7 flex items-end justify-between">
             <div>
-              <p className="text-xs font-bold uppercase tracking-[0.18em] text-[#1d63c5]">Recommended</p>
-              <h2 className="mt-1 text-2xl font-black text-slate-950 md:text-3xl">Popular around Vikravandi</h2>
+              <p className="text-xs font-bold uppercase tracking-[0.18em] text-[#bd6038]">Handpicked nearby</p>
+              <h2 className="mt-1 text-2xl font-black text-[#26372d] md:text-3xl">Popular around Vikravandi</h2>
             </div>
             {selectedCategory !== "All" && (
               <button
                 onClick={() => setSelectedCategory("All")}
-                className="text-sm font-bold text-[#1d63c5]"
+                className="text-sm font-bold text-[#42634a] underline-offset-4 hover:underline"
               >
                 Clear filter
               </button>
@@ -191,10 +222,10 @@ export const Home = () => {
           {filteredBusinesses.length ? (
             <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-4">
               {filteredBusinesses.map((business) => (
-                <article key={business.name} className="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm transition hover:-translate-y-1 hover:shadow-xl">
+                <article key={business.name} className="overflow-hidden rounded-3xl border border-[#e7e5dd] bg-white shadow-[0_4px_18px_rgba(38,55,45,.04)] transition duration-200 hover:-translate-y-1 hover:shadow-[0_18px_38px_rgba(38,55,45,.12)]">
                   <div className={`relative h-36 bg-gradient-to-br ${business.accent}`}>
                     <div className="absolute inset-0 opacity-20 [background-image:radial-gradient(circle_at_20%_20%,white_0,transparent_28%),radial-gradient(circle_at_80%_75%,white_0,transparent_25%)]" />
-                    <div className="absolute bottom-4 left-4 grid h-12 w-12 place-items-center rounded-xl bg-white text-slate-800 shadow-lg">
+                    <div className="absolute bottom-4 left-4 grid h-12 w-12 place-items-center rounded-2xl bg-[#fbfaf6] text-[#35463a] shadow-lg">
                       {business.category === "Restaurant" ? <Utensils className="h-6 w-6" /> :
                         business.category === "Dentist" ? <HeartPulse className="h-6 w-6" /> :
                         business.category === "Pharmacy" ? <BriefcaseBusiness className="h-6 w-6" /> :
@@ -203,11 +234,11 @@ export const Home = () => {
                   </div>
                   <div className="p-5">
                     <div className="flex items-start justify-between gap-2">
-                      <h3 className="font-extrabold text-slate-950">{business.name}</h3>
-                      <BadgeCheck className="h-5 w-5 shrink-0 fill-[#1d63c5] text-white" />
+                      <h3 className="font-extrabold text-[#26372d]">{business.name}</h3>
+                      <BadgeCheck className="h-5 w-5 shrink-0 fill-[#42634a] text-white" />
                     </div>
-                    <p className="mt-1 text-sm text-slate-500">{business.category}</p>
-                    <div className="mt-4 space-y-2 border-t border-slate-100 pt-4 text-xs text-slate-500">
+                    <p className="mt-1 text-sm text-[#888d84]">{business.category}</p>
+                    <div className="mt-4 space-y-2 border-t border-[#efeee9] pt-4 text-xs text-[#737a70]">
                       <p className="flex items-center gap-2"><MapPin className="h-3.5 w-3.5" />{business.address}</p>
                       <p className="flex items-center gap-2"><Phone className="h-3.5 w-3.5" />{business.hours}</p>
                     </div>
@@ -216,24 +247,51 @@ export const Home = () => {
               ))}
             </div>
           ) : (
-            <div className="rounded-2xl border border-dashed border-slate-300 bg-white py-16 text-center">
-              <Search className="mx-auto h-8 w-8 text-slate-300" />
-              <h3 className="mt-3 font-bold text-slate-800">No businesses found</h3>
-              <p className="mt-1 text-sm text-slate-500">Try another search or category.</p>
+            <div className="rounded-3xl border border-dashed border-[#cbcfc5] bg-white py-16 text-center">
+              <Search className="mx-auto h-8 w-8 text-[#aeb5a9]" />
+              <h3 className="mt-3 font-bold text-[#35463a]">No businesses found</h3>
+              <p className="mt-1 text-sm text-[#888d84]">Try another search or category.</p>
             </div>
           )}
         </div>
       </section>
 
-      <section id="about" className="border-t border-slate-200 bg-white">
-        <div className="mx-auto flex max-w-[1180px] flex-col items-center justify-between gap-5 px-5 py-8 text-center md:flex-row md:text-left">
+      <section id="about" className="border-t border-[#e9e7df] bg-[#fbfaf6]">
+        <div className="mx-auto flex max-w-[1180px] flex-col items-center justify-between gap-5 px-5 py-10 text-center md:flex-row md:text-left">
           <div>
-            <h2 className="text-xl font-black text-slate-950">Are you a local business?</h2>
-            <p className="mt-1 text-sm text-slate-500">Join Vikravandi.in and reach customers near you.</p>
+            <h2 className="text-xl font-black text-[#26372d]">Are you a local business?</h2>
+            <p className="mt-1 text-sm text-[#737a70]">Join Vikravandi.in and reach customers near you.</p>
           </div>
-          <button className="rounded-xl bg-[#1d63c5] px-6 py-3 text-sm font-bold text-white shadow-lg shadow-blue-200 transition hover:bg-[#174f9e]">
-            Add your business
-          </button>
+          <Dialog.Root>
+            <Dialog.Trigger className="rounded-xl bg-[#42634a] px-6 py-3 text-sm font-bold text-white shadow-lg shadow-[#42634a]/20 transition hover:bg-[#334f3a]">
+              Add your business
+            </Dialog.Trigger>
+            <Dialog.Portal>
+              <Dialog.Backdrop className="fixed inset-0 z-[1000] bg-[#17241c]/55 backdrop-blur-sm data-open:animate-in data-open:fade-in-0 data-closed:animate-out data-closed:fade-out-0" />
+              <Dialog.Popup className="fixed left-1/2 top-1/2 z-[1001] w-[calc(100%-2rem)] max-w-md -translate-x-1/2 -translate-y-1/2 rounded-3xl border border-[#e9e7df] bg-[#fbfaf6] p-6 text-[#26372d] shadow-2xl outline-none sm:p-8">
+                <div className="flex items-start justify-between gap-4">
+                  <div>
+                    <p className="text-xs font-bold uppercase tracking-[0.18em] text-[#bd6038]">Grow local</p>
+                    <Dialog.Title className="mt-2 text-2xl font-black">Add your business</Dialog.Title>
+                    <Dialog.Description className="mt-2 text-sm leading-6 text-[#737a70]">
+                      Get in touch to add your business to the Vikravandi directory.
+                    </Dialog.Description>
+                  </div>
+                  <Dialog.Close aria-label="Close dialog" className="grid size-9 shrink-0 place-items-center rounded-full text-[#667168] transition hover:bg-[#edf2e8] hover:text-[#26372d]">
+                    <X className="size-4" />
+                  </Dialog.Close>
+                </div>
+
+                <a
+                  href="tel:+918825549745"
+                  className="mt-6 flex items-center justify-center gap-2 rounded-xl bg-[#e7eee5] px-4 py-3 font-bold text-[#334f3a] transition hover:bg-[#dce8d8]"
+                >
+                  <Phone className="size-4" />
+                  +91 8825549745
+                </a>
+              </Dialog.Popup>
+            </Dialog.Portal>
+          </Dialog.Root>
         </div>
       </section>
     </main>
