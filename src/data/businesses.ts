@@ -37,5 +37,14 @@ export const businesses: Business[] = [
   { slug: "highway-view-residency", name: "Highway View Residency", category: "Hotels", address: "Main Road, Vikravandi", phone: "+91 00000 00026", hours: "Open 24 hours", accent: "from-cyan-500 to-indigo-700" },
   { slug: "green-leaf-guest-house", name: "Green Leaf Guest House", category: "Hotels", address: "Gandhi Nagar", phone: "+91 00000 00027", hours: "Open 24 hours", accent: "from-teal-500 to-emerald-800" },
   { slug: "quickfix-electrical-services", name: "QuickFix Electrical Services", category: "Electricians", address: "Main Road, Vikravandi", phone: "+91 00000 00028", hours: "Open until 7:00 PM", accent: "from-yellow-500 to-orange-700" },
+  { slug: "violet-residency", name: "Violet Residency", category: "Hotels", address: "NH 32, Vikravandi", phone: "+91 00000 00029", hours: "Open 24 hours", accent: "from-violet-500 to-purple-800" },
+  { slug: "grand-highway-inn", name: "Grand Highway Inn", category: "Hotels", address: "Salem-Chennai Highway", phone: "+91 00000 00030", hours: "Open 24 hours", accent: "from-indigo-500 to-purple-800" },
+  { slug: "lotus-stay-vikravandi", name: "Lotus Stay", category: "Hotels", address: "Bus Stand Road", phone: "+91 00000 00031", hours: "Open 24 hours", accent: "from-pink-500 to-fuchsia-800" },
+  { slug: "city-palace-hotel", name: "City Palace Hotel", category: "Hotels", address: "Gandhi Nagar, Vikravandi", phone: "+91 00000 00032", hours: "Open until 11:30 PM", accent: "from-purple-500 to-indigo-800" },
+  { slug: "moonlight-rooms", name: "Moonlight Rooms", category: "Hotels", address: "Main Road, Vikravandi", phone: "+91 00000 00033", hours: "Open 24 hours", accent: "from-slate-500 to-purple-800" },
+  { slug: "highway-grand-hotel", name: "Highway Grand Hotel", category: "Hotels", address: "NH 32 Bypass", phone: "+91 00000 00034", hours: "Open 24 hours", accent: "from-fuchsia-500 to-purple-800" },
+  { slug: "royal-orchid-stay", name: "Royal Orchid Stay", category: "Hotels", address: "Near Bus Stand, Vikravandi", phone: "+91 00000 00035", hours: "Open until 12:00 AM", accent: "from-violet-500 to-indigo-700" },
+  { slug: "comfort-inn-vikravandi", name: "Comfort Inn Vikravandi", category: "Hotels", address: "Salem-Chennai Highway", phone: "+91 00000 00036", hours: "Open 24 hours", accent: "from-purple-500 to-fuchsia-700" },
+  { slug: "silver-leaf-hotel", name: "Silver Leaf Hotel", category: "Hotels", address: "Gandhi Nagar", phone: "+91 00000 00037", hours: "Open until 11:00 PM", accent: "from-zinc-500 to-violet-800" },
+  { slug: "town-view-residency", name: "Town View Residency", category: "Hotels", address: "Market Road, Vikravandi", phone: "+91 00000 00038", hours: "Open 24 hours", accent: "from-indigo-500 to-violet-800" },
 ];
-
