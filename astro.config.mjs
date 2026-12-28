@@ -6,8 +6,7 @@ import tailwindcss from '@tailwindcss/vite';
 
 // https://astro.build/config
 export default defineConfig({
-  site: 'https://surendarkalyanam.github.io',
-  base: '/vikravandi.com',
+  site: 'http://www.vikravandi.in',
   integrations: [react()],
 
   vite: {
