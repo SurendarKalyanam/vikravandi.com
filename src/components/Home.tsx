@@ -60,8 +60,6 @@ const categories = [
   { name: "Places of Worship", icon: Church, color: "bg-[#f8e9dc] text-[#bd6038]" },
 ];
 
-const popularCategories = ["Restaurants", "Hospitals", "Hotels", "Electricians"] as const;
-
 const businesses = [
   {
     name: "Sri Velan Pharmacy",
@@ -295,16 +293,12 @@ export const Home = () => {
 
   const filteredBusinesses = useMemo(() => {
     return businesses.filter((business) => {
-      const isPopularCategory = popularCategories.some(
-        (category) =>
-          business.category === category ||
-          (category === "Restaurants" && business.category === "Restaurant"),
-      );
-      const matchesCategory =
-        selectedCategory === "All" ||
+      if (selectedCategory === "All") return true;
+
+      return (
         business.category.toLowerCase().includes(selectedCategory.toLowerCase()) ||
-        selectedCategory === "Restaurants" && business.category === "Restaurant";
-      return isPopularCategory && matchesCategory;
+        (selectedCategory === "Restaurants" && business.category === "Restaurant")
+      );
     });
   }, [selectedCategory]);
 
@@ -431,11 +425,14 @@ export const Home = () => {
           <div className="mb-7 flex items-end justify-between">
             <div>
               <p className="text-xs font-bold uppercase tracking-[0.18em] text-[#8052a8]">Handpicked nearby</p>
-              <h2 className="mt-1 text-2xl font-black text-[#30243b] md:text-3xl">Popular around Vikravandi</h2>
+              <h2 className="mt-1 text-2xl font-black text-[#30243b] md:text-3xl">Businesses around Vikravandi</h2>
             </div>
             {selectedCategory !== "All" && (
               <button
-                onClick={() => setSelectedCategory("All")}
+                onClick={() => {
+                  setSelectedCategory("All");
+                  setShowAllBusinesses(false);
+                }}
                 className="text-sm font-bold text-[#70439a] underline-offset-4 hover:underline"
               >
                 Clear filter
@@ -465,7 +462,7 @@ export const Home = () => {
                     <p className="mt-1 text-sm text-[#888d84]">{business.category}</p>
                     <div className="mt-4 space-y-2 border-t border-[#efeee9] pt-4 text-xs text-[#737a70]">
                       <p className="flex items-center gap-2"><MapPin className="h-3.5 w-3.5" />{business.address}</p>
-                      <a className="flex items-center gap-2 hover:text-[#70439a]" href={`tel:${business.phone.replaceAll(" ", "")}`}>
+                      <a className="flex items-center gap-2 font-bold hover:text-[#70439a]" href={`tel:${business.phone.replaceAll(" ", "")}`}>
                         <Phone className="h-3.5 w-3.5 shrink-0" />{business.phone}
                       </a>
                       <p className="flex items-center gap-2"><Clock3 className="h-3.5 w-3.5 shrink-0" />{business.hours}</p>
