@@ -1,23 +1,35 @@
 import { useMemo, useState } from "react";
 import {
   BadgeCheck,
+  Banknote,
   BriefcaseBusiness,
   Building2,
+  Bus,
   Car,
-  ChevronRight,
+  Church,
+  ChevronDown,
+  Clock3,
+  Dumbbell,
+  GraduationCap,
   HeartPulse,
   Home as HomeIcon,
+  Landmark,
   Laptop,
+  Leaf,
   MapPin,
   Phone,
+  Scissors,
   Search,
   ShoppingBag,
+  ShoppingBasket,
+  Shirt,
   Utensils,
   Wrench,
   X,
   Zap,
 } from "lucide-react";
 import { Dialog } from "@base-ui/react/dialog";
+import { Button } from "@/components/ui/button";
 import {
   Select,
   SelectContent,
@@ -35,14 +47,26 @@ const categories = [
   { name: "Shopping", icon: ShoppingBag, color: "bg-[#f8e9dc] text-[#bd6038]" },
   { name: "Real Estate", icon: HomeIcon, color: "bg-[#e8edf0] text-[#526b78]" },
   { name: "Electricians", icon: Zap, color: "bg-[#eee9df] text-[#806b47]" },
+  { name: "Education", icon: GraduationCap, color: "bg-[#e8edf0] text-[#526b78]" },
+  { name: "Banks & Finance", icon: Landmark, color: "bg-[#e7eee5] text-[#42634a]" },
+  { name: "Beauty & Salons", icon: Scissors, color: "bg-[#f8e9dc] text-[#bd6038]" },
+  { name: "Clothing", icon: Shirt, color: "bg-[#eee9df] text-[#806b47]" },
+  { name: "Grocery", icon: ShoppingBasket, color: "bg-[#e7eee5] text-[#42634a]" },
+  { name: "Transport", icon: Bus, color: "bg-[#e8edf0] text-[#526b78]" },
+  { name: "Fitness", icon: Dumbbell, color: "bg-[#eee9df] text-[#806b47]" },
+  { name: "Agriculture", icon: Leaf, color: "bg-[#e7eee5] text-[#42634a]" },
+  { name: "Government", icon: Banknote, color: "bg-[#e8edf0] text-[#526b78]" },
+  { name: "Places of Worship", icon: Church, color: "bg-[#f8e9dc] text-[#bd6038]" },
 ];
+
+const popularCategories = ["Restaurants", "Hospitals", "Hotels", "Electricians"] as const;
 
 const businesses = [
   {
     name: "Sri Velan Pharmacy",
     category: "Pharmacy",
     address: "Main Road, Vikravandi",
-    phone: "",
+    phone: "+91 00000 00001",
     hours: "Open until 10:30 PM",
     accent: "from-emerald-500 to-teal-700",
   },
@@ -50,7 +74,7 @@ const businesses = [
     name: "Modern Dental Care",
     category: "Dentist",
     address: "Salem-Chennai Highway",
-    phone: "",
+    phone: "+91 00000 00002",
     hours: "Open until 8:00 PM",
     accent: "from-sky-500 to-indigo-700",
   },
@@ -58,7 +82,7 @@ const businesses = [
     name: "Siva Electronics",
     category: "Computer & Mobile",
     address: "Bus Stand Road",
-    phone: "",
+    phone: "+91 00000 00003",
     hours: "Open until 9:00 PM",
     accent: "from-slate-600 to-slate-900",
   },
@@ -66,24 +90,226 @@ const businesses = [
     name: "Royal Family Restaurant",
     category: "Restaurant",
     address: "Gandhi Nagar",
-    phone: "",
+    phone: "+91 00000 00004",
     hours: "Open now",
     accent: "from-orange-500 to-red-700",
+  },
+  {
+    name: "Vikravandi Care Clinic",
+    category: "Hospitals",
+    address: "Main Road, Vikravandi",
+    phone: "+91 00000 00005",
+    hours: "Open until 9:00 PM",
+    accent: "from-rose-500 to-red-700",
+  },
+  {
+    name: "Green Park Lodge",
+    category: "Hotels",
+    address: "Salem-Chennai Highway",
+    phone: "+91 00000 00006",
+    hours: "Open 24 hours",
+    accent: "from-cyan-500 to-blue-700",
+  },
+  {
+    name: "Vikravandi Home Solutions",
+    category: "Home Services",
+    address: "Bus Stand Road",
+    phone: "+91 00000 00007",
+    hours: "Open until 6:00 PM",
+    accent: "from-amber-500 to-orange-700",
+  },
+  {
+    name: "Highway Auto Works",
+    category: "Automobile",
+    address: "Salem-Chennai Highway",
+    phone: "+91 00000 00008",
+    hours: "Open until 7:00 PM",
+    accent: "from-zinc-500 to-slate-800",
+  },
+  {
+    name: "Town Centre Stores",
+    category: "Shopping",
+    address: "Gandhi Nagar",
+    phone: "+91 00000 00009",
+    hours: "Open until 9:00 PM",
+    accent: "from-fuchsia-500 to-purple-700",
+  },
+  {
+    name: "Vikravandi Property Desk",
+    category: "Real Estate",
+    address: "Main Road, Vikravandi",
+    phone: "+91 00000 00010",
+    hours: "Open until 6:00 PM",
+    accent: "from-blue-500 to-indigo-700",
+  },
+  {
+    name: "Brightline Electricals",
+    category: "Electricians",
+    address: "Bus Stand Road",
+    phone: "+91 00000 00011",
+    hours: "Open until 8:00 PM",
+    accent: "from-yellow-500 to-amber-700",
+  },
+  {
+    name: "Sunrise Learning Centre",
+    category: "Education",
+    address: "Gandhi Nagar",
+    phone: "+91 00000 00012",
+    hours: "Open until 7:00 PM",
+    accent: "from-violet-500 to-indigo-700",
+  },
+  {
+    name: "Community Finance Services",
+    category: "Banks & Finance",
+    address: "Main Road, Vikravandi",
+    phone: "+91 00000 00013",
+    hours: "Open until 4:00 PM",
+    accent: "from-emerald-500 to-green-800",
+  },
+  {
+    name: "Blossom Beauty Studio",
+    category: "Beauty & Salons",
+    address: "Gandhi Nagar",
+    phone: "+91 00000 00014",
+    hours: "Open until 8:00 PM",
+    accent: "from-pink-500 to-rose-700",
+  },
+  {
+    name: "Everyday Clothing",
+    category: "Clothing",
+    address: "Bus Stand Road",
+    phone: "+91 00000 00015",
+    hours: "Open until 9:00 PM",
+    accent: "from-purple-500 to-fuchsia-700",
+  },
+  {
+    name: "Green Basket Grocers",
+    category: "Grocery",
+    address: "Main Road, Vikravandi",
+    phone: "+91 00000 00016",
+    hours: "Open until 10:00 PM",
+    accent: "from-lime-500 to-green-700",
+  },
+  {
+    name: "Town Link Transport",
+    category: "Transport",
+    address: "Vikravandi Bus Stand",
+    phone: "+91 00000 00017",
+    hours: "Open until 8:00 PM",
+    accent: "from-sky-500 to-blue-800",
+  },
+  {
+    name: "Active Life Fitness",
+    category: "Fitness",
+    address: "Gandhi Nagar",
+    phone: "+91 00000 00018",
+    hours: "Open until 9:00 PM",
+    accent: "from-orange-500 to-red-700",
+  },
+  {
+    name: "Harvest Field Supplies",
+    category: "Agriculture",
+    address: "Market Road, Vikravandi",
+    phone: "+91 00000 00019",
+    hours: "Open until 6:00 PM",
+    accent: "from-green-500 to-emerald-800",
+  },
+  {
+    name: "Town Service Centre",
+    category: "Government",
+    address: "Main Road, Vikravandi",
+    phone: "+91 00000 00020",
+    hours: "Open until 5:00 PM",
+    accent: "from-slate-500 to-blue-800",
+  },
+  {
+    name: "Vikravandi Community Hall",
+    category: "Places of Worship",
+    address: "Gandhi Nagar",
+    phone: "+91 00000 00021",
+    hours: "Open until 8:00 PM",
+    accent: "from-amber-500 to-red-700",
+  },
+  {
+    name: "Annapoorna Family Kitchen",
+    category: "Restaurant",
+    address: "Bus Stand Road",
+    phone: "+91 00000 00022",
+    hours: "Open until 10:00 PM",
+    accent: "from-orange-500 to-red-700",
+  },
+  {
+    name: "Highway Spice Corner",
+    category: "Restaurant",
+    address: "Salem-Chennai Highway",
+    phone: "+91 00000 00023",
+    hours: "Open until 11:00 PM",
+    accent: "from-amber-500 to-rose-700",
+  },
+  {
+    name: "Community Health Clinic",
+    category: "Hospitals",
+    address: "Gandhi Nagar",
+    phone: "+91 00000 00024",
+    hours: "Open until 8:00 PM",
+    accent: "from-rose-500 to-pink-700",
+  },
+  {
+    name: "Family Medical Centre",
+    category: "Hospitals",
+    address: "Bus Stand Road",
+    phone: "+91 00000 00025",
+    hours: "Open until 9:30 PM",
+    accent: "from-red-500 to-rose-800",
+  },
+  {
+    name: "Highway View Residency",
+    category: "Hotels",
+    address: "Main Road, Vikravandi",
+    phone: "+91 00000 00026",
+    hours: "Open 24 hours",
+    accent: "from-cyan-500 to-indigo-700",
+  },
+  {
+    name: "Green Leaf Guest House",
+    category: "Hotels",
+    address: "Gandhi Nagar",
+    phone: "+91 00000 00027",
+    hours: "Open 24 hours",
+    accent: "from-teal-500 to-emerald-800",
+  },
+  {
+    name: "QuickFix Electrical Services",
+    category: "Electricians",
+    address: "Main Road, Vikravandi",
+    phone: "+91 00000 00028",
+    hours: "Open until 7:00 PM",
+    accent: "from-yellow-500 to-orange-700",
   },
 ];
 
 export const Home = () => {
   const [selectedCategory, setSelectedCategory] = useState("All");
+  const [showAllBusinesses, setShowAllBusinesses] = useState(false);
 
   const filteredBusinesses = useMemo(() => {
     return businesses.filter((business) => {
+      const isPopularCategory = popularCategories.some(
+        (category) =>
+          business.category === category ||
+          (category === "Restaurants" && business.category === "Restaurant"),
+      );
       const matchesCategory =
         selectedCategory === "All" ||
         business.category.toLowerCase().includes(selectedCategory.toLowerCase()) ||
         selectedCategory === "Restaurants" && business.category === "Restaurant";
-      return matchesCategory;
+      return isPopularCategory && matchesCategory;
     });
   }, [selectedCategory]);
+
+  const visibleBusinesses = showAllBusinesses
+    ? filteredBusinesses
+    : filteredBusinesses.slice(0, 4);
 
   return (
     <main>
@@ -134,18 +360,6 @@ export const Home = () => {
               </button>
             </div>
 
-            <div className="mt-5 flex flex-wrap gap-x-5 gap-y-2 text-sm text-white/65">
-              <span className="font-semibold text-white">Popular:</span>
-              {["Restaurants", "Hospitals", "Hotels", "Electricians"].map((item) => (
-                <button
-                  key={item}
-                  onClick={() => setSelectedCategory(item)}
-                  className="underline-offset-4 hover:text-[#f4c18c] hover:underline"
-                >
-                  {item}
-                </button>
-              ))}
-            </div>
           </div>
 
           <div className="relative hidden h-[310px] w-[310px] shrink-0 items-center justify-center lg:flex" aria-hidden="true">
@@ -177,9 +391,6 @@ export const Home = () => {
               <p className="text-xs font-bold uppercase tracking-[0.18em] text-[#bd6038]">Explore</p>
               <h2 className="mt-1 text-2xl font-black text-[#26372d]">Browse categories</h2>
             </div>
-              <button className="hidden items-center gap-1 text-sm font-bold text-[#42634a] transition hover:text-[#bd6038] sm:flex">
-              View all <ChevronRight className="h-4 w-4" />
-            </button>
           </div>
           <div className="grid grid-cols-2 gap-3 sm:grid-cols-4 lg:grid-cols-8">
             {categories.map(({ name, icon: Icon, color }) => (
@@ -220,8 +431,9 @@ export const Home = () => {
           </div>
 
           {filteredBusinesses.length ? (
+            <div>
             <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-4">
-              {filteredBusinesses.map((business) => (
+              {visibleBusinesses.map((business) => (
                 <article key={business.name} className="overflow-hidden rounded-3xl border border-[#e7e5dd] bg-white shadow-[0_4px_18px_rgba(38,55,45,.04)] transition duration-200 hover:-translate-y-1 hover:shadow-[0_18px_38px_rgba(38,55,45,.12)]">
                   <div className={`relative h-36 bg-gradient-to-br ${business.accent}`}>
                     <div className="absolute inset-0 opacity-20 [background-image:radial-gradient(circle_at_20%_20%,white_0,transparent_28%),radial-gradient(circle_at_80%_75%,white_0,transparent_25%)]" />
@@ -240,11 +452,27 @@ export const Home = () => {
                     <p className="mt-1 text-sm text-[#888d84]">{business.category}</p>
                     <div className="mt-4 space-y-2 border-t border-[#efeee9] pt-4 text-xs text-[#737a70]">
                       <p className="flex items-center gap-2"><MapPin className="h-3.5 w-3.5" />{business.address}</p>
-                      <p className="flex items-center gap-2"><Phone className="h-3.5 w-3.5" />{business.hours}</p>
+                      <a className="flex items-center gap-2 hover:text-[#42634a]" href={`tel:${business.phone.replaceAll(" ", "")}`}>
+                        <Phone className="h-3.5 w-3.5 shrink-0" />{business.phone}
+                      </a>
+                      <p className="flex items-center gap-2"><Clock3 className="h-3.5 w-3.5 shrink-0" />{business.hours}</p>
                     </div>
                   </div>
                 </article>
               ))}
+            </div>
+            {filteredBusinesses.length > 4 && (
+              <div className="mt-8 flex justify-center">
+                <Button
+                  variant="outline"
+                  onClick={() => setShowAllBusinesses((showAll) => !showAll)}
+                  className="h-11 rounded-xl border-[#cbd5c7] bg-white px-6 font-bold text-[#42634a] hover:bg-[#edf2e8] hover:text-[#26372d]"
+                >
+                  {showAllBusinesses ? "Show less" : "View more"}
+                  <ChevronDown className={`size-4 transition-transform ${showAllBusinesses ? "rotate-180" : ""}`} />
+                </Button>
+              </div>
+            )}
             </div>
           ) : (
             <div className="rounded-3xl border border-dashed border-[#cbcfc5] bg-white py-16 text-center">

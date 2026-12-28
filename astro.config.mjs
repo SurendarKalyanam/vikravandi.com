@@ -8,7 +8,6 @@ import tailwindcss from '@tailwindcss/vite';
 export default defineConfig({
   site: 'https://www.vikravandi.in',
   integrations: [react()],
-
   vite: {
     plugins: [tailwindcss()],
   },
