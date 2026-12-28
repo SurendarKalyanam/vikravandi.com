@@ -38,6 +38,7 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
+import { businesses } from "@/data/businesses";
 
 const categories = [
   { name: "Restaurants", icon: Utensils, color: "bg-[#f8e9dc] text-[#bd6038]" },
@@ -58,233 +59,6 @@ const categories = [
   { name: "Agriculture", icon: Leaf, color: "bg-[#eee8f4] text-[#70439a]" },
   { name: "Government", icon: Banknote, color: "bg-[#e8edf0] text-[#526b78]" },
   { name: "Places of Worship", icon: Church, color: "bg-[#f8e9dc] text-[#bd6038]" },
-];
-
-const businesses = [
-  {
-    name: "Sri Velan Pharmacy",
-    category: "Pharmacy",
-    address: "Main Road, Vikravandi",
-    phone: "+91 00000 00001",
-    hours: "Open until 10:30 PM",
-    accent: "from-emerald-500 to-teal-700",
-  },
-  {
-    name: "Modern Dental Care",
-    category: "Dentist",
-    address: "Salem-Chennai Highway",
-    phone: "+91 00000 00002",
-    hours: "Open until 8:00 PM",
-    accent: "from-sky-500 to-indigo-700",
-  },
-  {
-    name: "Siva Electronics",
-    category: "Computer & Mobile",
-    address: "Bus Stand Road",
-    phone: "+91 00000 00003",
-    hours: "Open until 9:00 PM",
-    accent: "from-slate-600 to-slate-900",
-  },
-  {
-    name: "Royal Family Restaurant",
-    category: "Restaurant",
-    address: "Gandhi Nagar",
-    phone: "+91 00000 00004",
-    hours: "Open now",
-    accent: "from-orange-500 to-red-700",
-  },
-  {
-    name: "Vikravandi Care Clinic",
-    category: "Hospitals",
-    address: "Main Road, Vikravandi",
-    phone: "+91 00000 00005",
-    hours: "Open until 9:00 PM",
-    accent: "from-rose-500 to-red-700",
-  },
-  {
-    name: "Green Park Lodge",
-    category: "Hotels",
-    address: "Salem-Chennai Highway",
-    phone: "+91 00000 00006",
-    hours: "Open 24 hours",
-    accent: "from-cyan-500 to-blue-700",
-  },
-  {
-    name: "Vikravandi Home Solutions",
-    category: "Home Services",
-    address: "Bus Stand Road",
-    phone: "+91 00000 00007",
-    hours: "Open until 6:00 PM",
-    accent: "from-amber-500 to-orange-700",
-  },
-  {
-    name: "Highway Auto Works",
-    category: "Automobile",
-    address: "Salem-Chennai Highway",
-    phone: "+91 00000 00008",
-    hours: "Open until 7:00 PM",
-    accent: "from-zinc-500 to-slate-800",
-  },
-  {
-    name: "Town Centre Stores",
-    category: "Shopping",
-    address: "Gandhi Nagar",
-    phone: "+91 00000 00009",
-    hours: "Open until 9:00 PM",
-    accent: "from-fuchsia-500 to-purple-700",
-  },
-  {
-    name: "Vikravandi Property Desk",
-    category: "Real Estate",
-    address: "Main Road, Vikravandi",
-    phone: "+91 00000 00010",
-    hours: "Open until 6:00 PM",
-    accent: "from-blue-500 to-indigo-700",
-  },
-  {
-    name: "Brightline Electricals",
-    category: "Electricians",
-    address: "Bus Stand Road",
-    phone: "+91 00000 00011",
-    hours: "Open until 8:00 PM",
-    accent: "from-yellow-500 to-amber-700",
-  },
-  {
-    name: "Sunrise Learning Centre",
-    category: "Education",
-    address: "Gandhi Nagar",
-    phone: "+91 00000 00012",
-    hours: "Open until 7:00 PM",
-    accent: "from-violet-500 to-indigo-700",
-  },
-  {
-    name: "Community Finance Services",
-    category: "Banks & Finance",
-    address: "Main Road, Vikravandi",
-    phone: "+91 00000 00013",
-    hours: "Open until 4:00 PM",
-    accent: "from-emerald-500 to-green-800",
-  },
-  {
-    name: "Blossom Beauty Studio",
-    category: "Beauty & Salons",
-    address: "Gandhi Nagar",
-    phone: "+91 00000 00014",
-    hours: "Open until 8:00 PM",
-    accent: "from-pink-500 to-rose-700",
-  },
-  {
-    name: "Everyday Clothing",
-    category: "Clothing",
-    address: "Bus Stand Road",
-    phone: "+91 00000 00015",
-    hours: "Open until 9:00 PM",
-    accent: "from-purple-500 to-fuchsia-700",
-  },
-  {
-    name: "Green Basket Grocers",
-    category: "Grocery",
-    address: "Main Road, Vikravandi",
-    phone: "+91 00000 00016",
-    hours: "Open until 10:00 PM",
-    accent: "from-lime-500 to-green-700",
-  },
-  {
-    name: "Town Link Transport",
-    category: "Transport",
-    address: "Vikravandi Bus Stand",
-    phone: "+91 00000 00017",
-    hours: "Open until 8:00 PM",
-    accent: "from-sky-500 to-blue-800",
-  },
-  {
-    name: "Active Life Fitness",
-    category: "Fitness",
-    address: "Gandhi Nagar",
-    phone: "+91 00000 00018",
-    hours: "Open until 9:00 PM",
-    accent: "from-orange-500 to-red-700",
-  },
-  {
-    name: "Harvest Field Supplies",
-    category: "Agriculture",
-    address: "Market Road, Vikravandi",
-    phone: "+91 00000 00019",
-    hours: "Open until 6:00 PM",
-    accent: "from-green-500 to-emerald-800",
-  },
-  {
-    name: "Town Service Centre",
-    category: "Government",
-    address: "Main Road, Vikravandi",
-    phone: "+91 00000 00020",
-    hours: "Open until 5:00 PM",
-    accent: "from-slate-500 to-blue-800",
-  },
-  {
-    name: "Vikravandi Community Hall",
-    category: "Places of Worship",
-    address: "Gandhi Nagar",
-    phone: "+91 00000 00021",
-    hours: "Open until 8:00 PM",
-    accent: "from-amber-500 to-red-700",
-  },
-  {
-    name: "Annapoorna Family Kitchen",
-    category: "Restaurant",
-    address: "Bus Stand Road",
-    phone: "+91 00000 00022",
-    hours: "Open until 10:00 PM",
-    accent: "from-orange-500 to-red-700",
-  },
-  {
-    name: "Highway Spice Corner",
-    category: "Restaurant",
-    address: "Salem-Chennai Highway",
-    phone: "+91 00000 00023",
-    hours: "Open until 11:00 PM",
-    accent: "from-amber-500 to-rose-700",
-  },
-  {
-    name: "Community Health Clinic",
-    category: "Hospitals",
-    address: "Gandhi Nagar",
-    phone: "+91 00000 00024",
-    hours: "Open until 8:00 PM",
-    accent: "from-rose-500 to-pink-700",
-  },
-  {
-    name: "Family Medical Centre",
-    category: "Hospitals",
-    address: "Bus Stand Road",
-    phone: "+91 00000 00025",
-    hours: "Open until 9:30 PM",
-    accent: "from-red-500 to-rose-800",
-  },
-  {
-    name: "Highway View Residency",
-    category: "Hotels",
-    address: "Main Road, Vikravandi",
-    phone: "+91 00000 00026",
-    hours: "Open 24 hours",
-    accent: "from-cyan-500 to-indigo-700",
-  },
-  {
-    name: "Green Leaf Guest House",
-    category: "Hotels",
-    address: "Gandhi Nagar",
-    phone: "+91 00000 00027",
-    hours: "Open 24 hours",
-    accent: "from-teal-500 to-emerald-800",
-  },
-  {
-    name: "QuickFix Electrical Services",
-    category: "Electricians",
-    address: "Main Road, Vikravandi",
-    phone: "+91 00000 00028",
-    hours: "Open until 7:00 PM",
-    accent: "from-yellow-500 to-orange-700",
-  },
 ];
 
 export const Home = () => {
@@ -444,7 +218,13 @@ export const Home = () => {
             <div>
             <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-4">
               {visibleBusinesses.map((business) => (
-                <article key={business.name} className="overflow-hidden rounded-3xl border border-[#e7e5dd] bg-white shadow-[0_4px_18px_rgba(38,55,45,.04)] transition duration-200 hover:-translate-y-1 hover:shadow-[0_18px_38px_rgba(38,55,45,.12)]">
+                <article key={business.slug} className="relative overflow-hidden rounded-3xl border border-[#e7e5dd] bg-white shadow-[0_4px_18px_rgba(38,55,45,.04)] transition duration-200 hover:-translate-y-1 hover:shadow-[0_18px_38px_rgba(38,55,45,.12)]">
+                  <a
+                    href={`/businesses/${business.slug}`}
+                    aria-label={`View ${business.name} details`}
+                    className="absolute inset-0 z-10 rounded-3xl focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#70439a]"
+                  />
+                  <div className="pointer-events-none">
                   <div className={`relative h-36 bg-gradient-to-br ${business.accent}`}>
                     <div className="absolute inset-0 opacity-20 [background-image:radial-gradient(circle_at_20%_20%,white_0,transparent_28%),radial-gradient(circle_at_80%_75%,white_0,transparent_25%)]" />
                     <div className="absolute bottom-4 left-4 grid h-12 w-12 place-items-center rounded-2xl bg-[#fbf9fd] text-[#574666] shadow-lg">
@@ -462,11 +242,12 @@ export const Home = () => {
                     <p className="mt-1 text-sm text-[#888d84]">{business.category}</p>
                     <div className="mt-4 space-y-2 border-t border-[#efeee9] pt-4 text-xs text-[#737a70]">
                       <p className="flex items-center gap-2"><MapPin className="h-3.5 w-3.5" />{business.address}</p>
-                      <a className="flex items-center gap-2 font-bold hover:text-[#70439a]" href={`tel:${business.phone.replaceAll(" ", "")}`}>
+                      <a className="pointer-events-auto relative z-20 flex items-center gap-2 font-bold hover:text-[#70439a]" href={`tel:${business.phone.replaceAll(" ", "")}`}>
                         <Phone className="h-3.5 w-3.5 shrink-0" />{business.phone}
                       </a>
                       <p className="flex items-center gap-2"><Clock3 className="h-3.5 w-3.5 shrink-0" />{business.hours}</p>
                     </div>
+                  </div>
                   </div>
                 </article>
               ))}
@@ -535,3 +316,4 @@ export const Home = () => {
     </main>
   );
 };
+
