@@ -312,6 +312,18 @@ export const Home = () => {
     ? filteredBusinesses
     : filteredBusinesses.slice(0, 4);
 
+  const selectCategory = (category: string) => {
+    setSelectedCategory(category);
+    setShowAllBusinesses(false);
+
+    window.requestAnimationFrame(() => {
+      document.getElementById("popular")?.scrollIntoView({
+        behavior: "smooth",
+        block: "start",
+      });
+    });
+  };
+
   return (
     <main>
       <section className="hero-grid relative overflow-hidden bg-[#30203f] text-white">
@@ -340,7 +352,7 @@ export const Home = () => {
               </label>
               <div className="flex min-h-12 items-center gap-2 rounded-xl border-y border-[#eceee8] px-3 md:w-[280px] md:border-y-0 md:border-l">
                 <label htmlFor="business-category" className="shrink-0 text-sm font-semibold text-[#898f87]">Category</label>
-                <Select value={selectedCategory} onValueChange={(value) => setSelectedCategory(value ?? "All")}>
+                <Select value={selectedCategory} onValueChange={(value) => selectCategory(value ?? "All")}>
                   <SelectTrigger id="business-category" aria-label="Category">
                     <SelectValue />
                   </SelectTrigger>
@@ -397,7 +409,7 @@ export const Home = () => {
             {categories.map(({ name, icon: Icon, color }) => (
               <button
                 key={name}
-                onClick={() => setSelectedCategory(name)}
+                onClick={() => selectCategory(name)}
                 className={`group flex min-h-[118px] flex-col items-center justify-center rounded-2xl border text-center transition ${
                   selectedCategory === name
                     ? "border-[#70439a] bg-[#f0e8f7] shadow-[0_8px_24px_rgba(80,44,112,.12)]"
