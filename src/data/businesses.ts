@@ -11,6 +11,7 @@ export type Business = {
 export const businesses: Business[] = [
   { slug: "surendar-kalyanam", name: "Surendar Kalyanam", category: "Website Development", address: "2GVV+5H3, Main Rd, Vikravandi, Tamil Nadu 605652", phone: "+91 8825549745", hours: "Open until 6:30 PM", accent: "from-pink-500 to-blue-300" },
   { slug: "velan-stationery-items-and-fancy-store", name: "Velan Stationery items and Fancy Store", category: "Fancy Store", address: "2GVV+5H3, Main Rd, Vikravandi, Tamil Nadu 605652", phone: "+91 8825549745", hours: "Open until 6:30 PM", accent: "from-purple-500 to-blue-700" },
+  { slug: "velan-stationery-items-and-fancy-store", name: "Velan Stationery items and Fancy Store", category: "Xerox", address: "2GVV+5H3, Main Rd, Vikravandi, Tamil Nadu 605652", phone: "+91 8825549745", hours: "Open until 6:30 PM", accent: "from-purple-500 to-blue-700" },
   { slug: "sri-velan-pharmacy", name: "Sri Velan Pharmacy", category: "Pharmacy", address: "Main Road, Vikravandi", phone: "+91 00000 00001", hours: "Open until 10:30 PM", accent: "from-emerald-500 to-teal-700" },
   { slug: "modern-dental-care", name: "Modern Dental Care", category: "Dentist", address: "Salem-Chennai Highway", phone: "+91 00000 00002", hours: "Open until 8:00 PM", accent: "from-sky-500 to-indigo-700" },
   { slug: "siva-electronics", name: "Siva Electronics", category: "Computer & Mobile", address: "Bus Stand Road", phone: "+91 00000 00003", hours: "Open until 9:00 PM", accent: "from-slate-600 to-slate-900" },
