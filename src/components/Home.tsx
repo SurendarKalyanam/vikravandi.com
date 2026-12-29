@@ -50,7 +50,6 @@ const categories = [
   { name: "Hospitals", icon: HeartPulse, color: "bg-[#eee8f4] text-[#70439a]" },
   { name: "Hotels", icon: Building2, color: "bg-[#e8edf0] text-[#526b78]" },
   { name: "Home Services", icon: Wrench, color: "bg-[#eee9df] text-[#806b47]" },
-  { name: "Shopping", icon: ShoppingBag, color: "bg-[#f8e9dc] text-[#bd6038]" },
   { name: "Real Estate", icon: HomeIcon, color: "bg-[#e8edf0] text-[#526b78]" },
   { name: "Electricians", icon: Zap, color: "bg-[#eee9df] text-[#806b47]" },
   { name: "Education", icon: GraduationCap, color: "bg-[#e8edf0] text-[#526b78]" },
