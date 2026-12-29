@@ -5,7 +5,8 @@ import {
   BriefcaseBusiness,
   Building2,
   Bus,
-  Car,
+ Store,
+  FileCog,
   Church,
   ChevronDown,
   Clock3,
@@ -41,11 +42,12 @@ import {
 import { businesses } from "@/data/businesses";
 
 const categories = [
+  { name: "Xerox", icon: FileCog, color: "bg-[#eee8f4] text-[#70439a]" },
+  { name: "Fancy Store", icon: Store, color: "bg-[#eee8f4] text-[#70439a]" },
   { name: "Restaurants", icon: Utensils, color: "bg-[#f8e9dc] text-[#bd6038]" },
   { name: "Hospitals", icon: HeartPulse, color: "bg-[#eee8f4] text-[#70439a]" },
   { name: "Hotels", icon: Building2, color: "bg-[#e8edf0] text-[#526b78]" },
   { name: "Home Services", icon: Wrench, color: "bg-[#eee9df] text-[#806b47]" },
-  { name: "Automobile", icon: Car, color: "bg-[#eee8f4] text-[#70439a]" },
   { name: "Shopping", icon: ShoppingBag, color: "bg-[#f8e9dc] text-[#bd6038]" },
   { name: "Real Estate", icon: HomeIcon, color: "bg-[#e8edf0] text-[#526b78]" },
   { name: "Electricians", icon: Zap, color: "bg-[#eee9df] text-[#806b47]" },
@@ -70,7 +72,7 @@ export const Home = () => {
       if (selectedCategory === "All") return true;
 
       return (
-        business.category.toLowerCase().includes(selectedCategory.toLowerCase()) ||
+        business.category.toLowerCase() === selectedCategory.toLowerCase() ||
         (selectedCategory === "Restaurants" && business.category === "Restaurant")
       );
     });
@@ -218,7 +220,7 @@ export const Home = () => {
             <div>
             <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-4">
               {visibleBusinesses.map((business) => (
-                <article key={business.slug} className="relative overflow-hidden rounded-3xl border border-[#e7e5dd] bg-white shadow-[0_4px_18px_rgba(38,55,45,.04)] transition duration-200 hover:-translate-y-1 hover:shadow-[0_18px_38px_rgba(38,55,45,.12)]">
+                <article key={`${business.slug}-${business.category}`} className="relative overflow-hidden rounded-3xl border border-[#e7e5dd] bg-white shadow-[0_4px_18px_rgba(38,55,45,.04)] transition duration-200 hover:-translate-y-1 hover:shadow-[0_18px_38px_rgba(38,55,45,.12)]">
                   <a
                     href={`/businesses/${business.slug}`}
                     aria-label={`View ${business.name} details`}
@@ -241,7 +243,6 @@ export const Home = () => {
                     </div>
                     <p className="mt-1 text-sm text-[#888d84]">{business.category}</p>
                     <div className="mt-4 space-y-2 border-t border-[#efeee9] pt-4 text-xs text-[#737a70]">
-                      <p className="flex items-center gap-2"><MapPin className="h-3.5 w-3.5" />{business.address}</p>
                       <a className="pointer-events-auto relative z-20 flex items-center gap-2 font-bold hover:text-[#70439a]" href={`tel:${business.phone.replaceAll(" ", "")}`}>
                         <Phone className="h-3.5 w-3.5 shrink-0" />{business.phone}
                       </a>

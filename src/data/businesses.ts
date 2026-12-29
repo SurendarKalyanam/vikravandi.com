@@ -9,6 +9,8 @@ export type Business = {
 };
 
 export const businesses: Business[] = [
+  { slug: "velan-stationery-items-and-fancy-store", name: "Velan Stationery items and Fancy Store", category: "Xerox", address: "2GVV+5H3, Main Rd, Vikravandi, Tamil Nadu 605652", phone: "+91 8825549745", hours: "Open until 6:30 PM", accent: "from-purple-500 to-blue-700" },
+  { slug: "velan-stationery-items-and-fancy-store", name: "Velan Stationery items and Fancy Store", category: "Fancy Store", address: "2GVV+5H3, Main Rd, Vikravandi, Tamil Nadu 605652", phone: "+91 8825549745", hours: "Open until 6:30 PM", accent: "from-purple-500 to-blue-700" },
   { slug: "sri-velan-pharmacy", name: "Sri Velan Pharmacy", category: "Pharmacy", address: "Main Road, Vikravandi", phone: "+91 00000 00001", hours: "Open until 10:30 PM", accent: "from-emerald-500 to-teal-700" },
   { slug: "modern-dental-care", name: "Modern Dental Care", category: "Dentist", address: "Salem-Chennai Highway", phone: "+91 00000 00002", hours: "Open until 8:00 PM", accent: "from-sky-500 to-indigo-700" },
   { slug: "siva-electronics", name: "Siva Electronics", category: "Computer & Mobile", address: "Bus Stand Road", phone: "+91 00000 00003", hours: "Open until 9:00 PM", accent: "from-slate-600 to-slate-900" },
@@ -24,7 +26,7 @@ export const businesses: Business[] = [
   { slug: "community-finance-services", name: "Community Finance Services", category: "Banks & Finance", address: "Main Road, Vikravandi", phone: "+91 00000 00013", hours: "Open until 4:00 PM", accent: "from-emerald-500 to-green-800" },
   { slug: "blossom-beauty-studio", name: "Blossom Beauty Studio", category: "Beauty & Salons", address: "Gandhi Nagar", phone: "+91 00000 00014", hours: "Open until 8:00 PM", accent: "from-pink-500 to-rose-700" },
   { slug: "everyday-clothing", name: "Everyday Clothing", category: "Clothing", address: "Bus Stand Road", phone: "+91 00000 00015", hours: "Open until 9:00 PM", accent: "from-purple-500 to-fuchsia-700" },
-  { slug: "green-basket-grocers", name: "Green Basket Grocers", category: "Grocery", address: "Main Road, Vikravandi", phone: "+91 00000 00016", hours: "Open until 10:00 PM", accent: "from-lime-500 to-green-700" },
+  { slug: "k-v-malikai-store", name: "K.V.Malikai Store", category: "Grocery", address: "No. 07 V.O.C Nagar, Vikravandi.", phone: "+91 8925491363", hours: "Open until 10:00 PM", accent: "from-lime-500 to-green-700" },
   { slug: "town-link-transport", name: "Town Link Transport", category: "Transport", address: "Vikravandi Bus Stand", phone: "+91 00000 00017", hours: "Open until 8:00 PM", accent: "from-sky-500 to-blue-800" },
   { slug: "active-life-fitness", name: "Active Life Fitness", category: "Fitness", address: "Gandhi Nagar", phone: "+91 00000 00018", hours: "Open until 9:00 PM", accent: "from-orange-500 to-red-700" },
   { slug: "harvest-field-supplies", name: "Harvest Field Supplies", category: "Agriculture", address: "Market Road, Vikravandi", phone: "+91 00000 00019", hours: "Open until 6:00 PM", accent: "from-green-500 to-emerald-800" },
