@@ -5,7 +5,8 @@ import {
   BriefcaseBusiness,
   Building2,
   Bus,
- Store,
+  GlobeCode,
+  Store,
   FileCog,
   Church,
   ChevronDown,
@@ -42,6 +43,7 @@ import {
 import { businesses } from "@/data/businesses";
 
 const categories = [
+  { name: "Website Development", icon: GlobeCode, color: "bg-[#eee8f4] text-[#70439a]" },
   { name: "Xerox", icon: FileCog, color: "bg-[#eee8f4] text-[#70439a]" },
   { name: "Fancy Store", icon: Store, color: "bg-[#eee8f4] text-[#70439a]" },
   { name: "Restaurants", icon: Utensils, color: "bg-[#f8e9dc] text-[#bd6038]" },
