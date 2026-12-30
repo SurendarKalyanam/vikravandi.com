@@ -22,7 +22,6 @@ import {
   Phone,
   Scissors,
   Search,
-  ShoppingBag,
   ShoppingBasket,
   Shirt,
   Utensils,
@@ -32,14 +31,17 @@ import {
 } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
 import {
-  Select,
-  SelectContent,
-  SelectItem,
-  SelectTrigger,
-  SelectValue,
-} from "@/components/ui/select";
+  Combobox,
+  ComboboxContent,
+  ComboboxEmpty,
+  ComboboxInput,
+  ComboboxInputGroup,
+  ComboboxItem,
+  ComboboxList,
+  ComboboxTrigger,
+} from "@/components/ui/combobox";
+import { Input } from "@/components/ui/input";
 import { businesses } from "@/data/businesses";
 
 const categories = [
@@ -123,17 +125,34 @@ export const Home = () => {
               </label>
               <div className="flex min-h-12 items-center gap-2 rounded-xl border-y border-[#eceee8] px-3 md:w-[280px] md:border-y-0 md:border-l">
                 <label htmlFor="business-category" className="shrink-0 text-sm font-semibold text-[#898f87]">Category</label>
-                <Select value={selectedCategory} onValueChange={(value) => selectCategory(value ?? "All")}>
-                  <SelectTrigger id="business-category" aria-label="Category">
-                    <SelectValue />
-                  </SelectTrigger>
-                  <SelectContent>
-                    <SelectItem value="All">All categories</SelectItem>
-                    {categories.map(({ name }) => (
-                      <SelectItem key={name} value={name}>{name}</SelectItem>
-                    ))}
-                  </SelectContent>
-                </Select>
+                <Combobox
+                  items={["All", ...categories.map(({ name }) => name)]}
+                  value={selectedCategory}
+                  onValueChange={(value) => {
+                    if (value) selectCategory(value);
+                  }}
+                  itemToStringLabel={(value) => value === "All" ? "All categories" : value}
+                  autoHighlight
+                >
+                  <ComboboxInputGroup className="md:min-w-0">
+                    <ComboboxInput
+                      id="business-category"
+                      aria-label="Category"
+                      placeholder="All categories"
+                    />
+                    <ComboboxTrigger aria-label="Show category options" />
+                  </ComboboxInputGroup>
+                  <ComboboxContent>
+                    <ComboboxList>
+                      {(category: string) => (
+                        <ComboboxItem key={category} value={category}>
+                          {category === "All" ? "All categories" : category}
+                        </ComboboxItem>
+                      )}
+                    </ComboboxList>
+                    <ComboboxEmpty>No categories found.</ComboboxEmpty>
+                  </ComboboxContent>
+                </Combobox>
               </div>
               <button
                 onClick={() => document.getElementById("popular")?.scrollIntoView({ behavior: "smooth" })}
