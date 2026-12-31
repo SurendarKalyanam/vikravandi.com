@@ -26,7 +26,6 @@ import {
   Shirt,
   Utensils,
   Wrench,
-  X,
   Zap,
 } from "lucide-react";
 
@@ -117,7 +116,7 @@ export const Home = () => {
               <label className="flex min-h-12 items-center gap-3 rounded-xl px-3 md:w-[210px]">
                 <MapPin className="h-5 w-5 text-[#70439a]" />
                 <Input
-                  value="vikravandi"
+                  value="Vikravandi"
                   disabled
                   className="h-auto w-full border-0 bg-transparent px-0 py-0 font-medium text-[#30243b] shadow-none outline-none focus-visible:border-0 focus-visible:ring-0 disabled:cursor-not-allowed disabled:opacity-100"
                   aria-label="Location"

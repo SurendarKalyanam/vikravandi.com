@@ -18,7 +18,10 @@ export function getStaticPaths() {
 const { business } = Astro.props as { business: Business };
 ---
 
-<Layout title={`${business.name} | Vikravandi Directory`}>
+<Layout
+    title={`${business.name} | Vikravandi.in`}
+    description={`Find good things, close to home. Meet the shops, services and people that make Vikravandi feel like home. ${business.name} provides ${business.category} service in Vikravandi.`}
+>
   <main class="min-h-[70vh] bg-[#fbf9fd]">
     <section class="bg-[#30203f] text-white">
       <div class="mx-auto max-w-250 px-5 py-12 md:py-16">
