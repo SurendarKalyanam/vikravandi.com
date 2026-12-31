@@ -1,7 +1,7 @@
 ---
 import Layout from "@/layouts/Layout.astro";
 import { businesses } from "@/data/businesses";
-import type { Business } from "@/data/businesses";
+import type { Business } from "@/data/businesses.type";
 
 export function getStaticPaths() {
   const seenSlugs = new Set<string>();
@@ -21,7 +21,7 @@ const { business } = Astro.props as { business: Business };
 <Layout title={`${business.name} | Vikravandi Directory`}>
   <main class="min-h-[70vh] bg-[#fbf9fd]">
     <section class="bg-[#30203f] text-white">
-      <div class="mx-auto max-w-[1000px] px-5 py-12 md:py-16">
+      <div class="mx-auto max-w-250 px-5 py-12 md:py-16">
         <a href="/" class="mb-8 inline-flex items-center gap-2 text-sm font-semibold text-[#dfcef0] transition hover:text-white">
           <span aria-hidden="true">←</span> Back to directory
         </a>
@@ -36,7 +36,7 @@ const { business } = Astro.props as { business: Business };
       </div>
     </section>
 
-    <section class="mx-auto grid max-w-[1000px] gap-8 px-5 py-10 md:grid-cols-[1fr_320px] md:py-14">
+    <section class="mx-auto grid max-w-250 gap-8 px-5 py-10 md:grid-cols-[1fr_320px] md:py-14">
       <div>
         <p class="text-xs font-bold uppercase tracking-[0.18em] text-[#8052a8]">Local business</p>
         <h2 class="mt-2 text-2xl font-black text-[#30243b]">Address</h2>
