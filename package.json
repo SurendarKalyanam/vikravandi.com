@@ -12,7 +12,6 @@
     "astro": "astro"
   },
   "dependencies": {
-    "@astrojs/node": "^11.2.0",
     "@astrojs/react": "^7.1.11",
     "@base-ui/react": "^1.10.0",
     "@fontsource-variable/geist": "^6.0.0",
